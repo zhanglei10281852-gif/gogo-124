@@ -171,7 +171,9 @@ func Assess(c cloth.Cloth, limit int) (Report, error) {
 	if limit < 1 {
 		return Report{}, fmt.Errorf("a float limit of %d allows no float at all", limit)
 	}
+	held := c
 	out := Report{
+		woven:        &held,
 		Ends:         c.Ends,
 		Picks:        c.Picks,
 		Limit:        limit,
